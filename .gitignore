@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyd
+*.so
+
+# Virtual environment
+venv/
+.venv/
+env/
+*.egg-info/
+
+# PyCharm
+.idea/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Distribution and build artifacts
+dist/
+build/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
