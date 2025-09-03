@@ -1,174 +1,68 @@
-# 🔧 Simple Code Review Assistant - MCP Assignment
+# MCP Server – GitHub Repository Tools
 
-**Assignment Duration:** 6-8 Hours  
-**Target Audience:** Intermediate Level Developers  
-**Focus:** Model Context Protocol (MCP) Basics
+This project exposes an **MCP (Model Context Protocol) server** with three tools to interact with GitHub repositories and local files. The server is designed to be run using `apprunner.py`.
 
-## 🎯 Learning Objectives
+---
 
-By completing this assignment, you will:
-- Build a basic MCP server using **Model Context Protocol**
-- Implement simple tool interfaces for AI models
-- Practice GitHub API integration
-- Understand how AI models connect to external data sources
+## 🚀 Features
 
-## 📋 Prerequisites
+The MCP server provides the following tools:
 
-- Python 3.11+ experience
-- Basic understanding of REST APIs
-- Familiarity with GitHub API
-- Basic knowledge of AI/LLM concepts
+1. **`get_repository(repo_name: str)`**  
+   Loads repository information for the given GitHub repository name.
 
-## 🚀 Quick Start
+2. **`get_file_content(file_name: str, repo_name: str, default_branch: str) -> str`**  
+   Retrieves the content of a specific file from the specified repository and branch.
 
-### 1. Environment Setup
-```bash
-# Clone and navigate to project
-cd MCPAssignment
+3. **`search_file(file_name: str)`**  
+   Searches for a local file by its name.
 
-# Create virtual environment
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+---
 
-# Install dependencies
-pip install -r requirements.txt
-```
+## ⚙️ Environment Variables
 
-### 2. Configuration
-Create `.env` file in the project root:
-```env
-GITHUB_TOKEN=your_github_token_here
-GITHUB_REPO_OWNER=your_github_username
-GITHUB_REPO_NAME=your_repository_name
-```
-
-### 3. Run the MCP Server
-```bash
-# Start the MCP Server
-python server.py
-
-# Test the server (in another terminal)
-python client.py
-```
-
-## 📁 Project Structure
-
-```
-mcp-code-review/
-├── README.md                 # Your implementation documentation
-├── requirements.txt          # Dependencies
-├── .env.example             # Environment template
-├── server.py                # Single MCP Server file
-├── client.py                # Simple client to test server
-└── docs/
-    ├── api_guide.md         # Sample documentation
-    └── setup_guide.md       # Sample documentation
-```
-
-## 🏗️ System Architecture
-
-### MCP Tools (Keep it Simple!)
-
-| Tool | Purpose | Implementation |
-|------|---------|---------------|
-| **get_repository** | Get repo info from GitHub | GitHub API call |
-| **search_docs** | Search local documentation | Simple file search |
-| **get_file_content** | Read file from repo | GitHub API call |
-
-### Simple Flow
-```
-Client → MCP Server → GitHub API / Local Files → Response
-```
-
-## 📋 Core Requirements (Simplified)
-
-### Must-Have Features (6-8 hours scope)
-
-1. **Basic MCP Server**
-   - Implement ONE MCP server file (`server.py`)
-   - Support 3 simple tools (listed above)
-   - Follow basic MCP protocol
-   - Handle errors gracefully
-
-2. **GitHub Integration**
-   - Connect to GitHub API using token
-   - Implement `get_repository` tool
-   - Implement `get_file_content` tool
-   - Add basic rate limiting
-
-3. **Documentation Search**
-   - Implement `search_docs` tool for local files
-   - Search through markdown files in `/docs` folder
-   - Return relevant file content
-   - Support simple keyword matching
-
-4. **Simple Client**
-   - Create `client.py` to test your MCP server
-   - Demonstrate all 3 tools working
-   - Show real GitHub data retrieval
-   - Display search results
-
-## 🔧 Implementation Steps 
-
-### Step 1: Setup
-```bash
-pip install mcp requests
-# Create basic file structure
-# Setup GitHub token
-```
-
-### Step 2: Basic MCP Server
-- Implement MCP protocol basics
-- Add the 3 required tools
-- Test with simple responses
-
-### Step 3: GitHub Integration
-- Connect to GitHub API
-- Implement repository and file tools
-- Add error handling
-
-### Step 4: Documentation Search 
-- Create simple file search
-- Add sample documentation files
-- Test search functionality
-
-### Step 5: Client & Testing
-- Build simple client
-- Test all tools
-- Create demo
-
-## 📝 Submission Requirements (Minimal)
-
-### Required Files
-- ✅ `server.py` - Working MCP server
-- ✅ `client.py` - Simple test client
-- ✅ `requirements.txt` - Dependencies
-- ✅ `.env.example` - Environment template
-- ✅ Sample docs in `/docs` folder
-
-### Demo Requirements
-- ✅ Show MCP server starting up
-- ✅ Demonstrate GitHub repository access
-- ✅ Show documentation search working
-- ✅ Explain your implementation approach
-
-
-## 🔗 Resources
-
-- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
-- [GitHub REST API Documentation](https://docs.github.com/en/rest)
-- [MCP Examples](https://modelcontextprotocol.io/docs/concepts/tools)
-
-## 🔧 Development Commands
+Before running, set the following environment variables in your shell or `.env` file:
 
 ```bash
-# Start MCP Server
-python server.py
-
-# Test with client (in another terminal)
-python client.py --test-all
-
-# Test individual tools
-python client.py --test-github
-python client.py --test-docs
+GITHUB_REPO_NAME=<your_repo_name>
+AZURE_OPENAI_API_KEY=<your_api_key>
+AZURE_OPENAI_ENDPOINT=<your_url>
 ```
+
+---
+
+## ▶️ Running the Server
+
+To start the MCP server, run:
+
+```bash
+python apprunner.py
+```
+
+This will spin up the server and expose the three tools.
+
+---
+
+## 💡 Example Query
+
+The following query will be executed via the MCP agent:
+
+```text
+Get repo of name {GITHUB_REPO_NAME} from GitHub
+```
+
+---
+
+## 📄 Sample Demo Response
+
+See [Demo Logs](demo_logs.txt) for an example run and output.
+
+---
+
+## 📚 Notes
+
+- Ensure that `apprunner.py` has access to the environment variables.
+- Requires Python 3.9+
+- MCP clients (like Claude Desktop or LangChain MCP adapter) can consume the tools directly.
+
+---

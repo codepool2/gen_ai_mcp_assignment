@@ -21,7 +21,7 @@ def get_repository(repo_name: str):
     return get_repo_info(repo_name)
 
 
-@mcp_server.tool()
+@mcp_server.tool(description=" This is used to get file content from specific repo")
 def get_file_content(file_name: str, repo_name: str, default_branch: str) -> str:
     """
     Read file from repo

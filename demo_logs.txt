@@ -1,0 +1,85 @@
+Loaded Repository Details:
+ {
+  "Name": "gen_ai_bootcamp",
+  "FullName": "codepool2/gen_ai_bootcamp",
+  "Description": null,
+  "Default_branch": "main"
+}
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+langchain = ">=0.1.0"
+openai = ">=1.3.0"
+chromadb = ">=0.4.0"
+sentence-transformers = ">=2.2.2"
+streamlit = ">=1.28.0"
+python-dotenv = ">=1.0.0"
+beautifulsoup4 = ">=4.12.0"
+requests = ">=2.31.0"
+langchain-openai = "*"
+langchain-community = "*"
+faiss-cpu = "*"
+langchain-chroma = ">=0.1.2"
+
+[dev-packages]
+
+[requires]
+python_version = "3.13"
+
+
+ Loaded file content:
+ [[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+langchain = ">=0.1.0"
+openai = ">=1.3.0"
+chromadb = ">=0.4.0"
+sentence-transformers = ">=2.2.2"
+streamlit = ">=1.28.0"
+python-dotenv = ">=1.0.0"
+beautifulsoup4 = ">=4.12.0"
+requests = ">=2.31.0"
+langchain-openai = "*"
+langchain-community = "*"
+faiss-cpu = "*"
+langchain-chroma = ">=0.1.2"
+
+[dev-packages]
+
+[requires]
+python_version = "3.13"
+
+
+ Loaded doc :
+ # API Guide
+
+## Getting Started
+
+This API provides access to repository information and code analysis.
+
+### Authentication
+
+Use GitHub token for authentication:
+```
+Authorization: Bearer your_token_here
+```
+
+### Endpoints
+
+- GET /repository - Get repository information
+- GET /files - List repository files
+- GET /content - Get file content
+
+## Rate Limits
+
+- 5000 requests per hour per token
+- 1000 requests per hour for unauthenticated requests
+
+
+Process finished with exit code 0
